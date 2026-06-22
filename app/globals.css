@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sg: #5723f3;
+  --sg-l: #ddd3fd;
+  --sg-m: #997cee;
+  --sg-d: #3d16af;
+  --ink: #120a28;
+  --gray: #635c72;
+  --bg: #fbfaff;
+  --card: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font-family: 'Open Sans', sans-serif; }

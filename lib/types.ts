@@ -1,0 +1,9 @@
+export type Profile = { id: string; full_name: string; initials: string; role: 'consultant'|'manager'|'admin'; created_at: string }
+export type Company = { id: string; name: string; sector: string; website?: string; linkedin_url?: string; employee_count?: number; ai_intel?: AIIntel; created_at: string }
+export type AIIntel = { stack: string[]; tools: string[]; job_signals: string[]; summary: string; last_scraped_at: string }
+export type ContactStatus = 'À démarcher'|'Contacté'|'En discussion'|'RDV planifié'|'Transmis'|'Perdu'
+export type Contact = { id: string; full_name: string; role?: string; company_id?: string; company?: Company; linkedin_url?: string; email?: string; status: ContactStatus; owner_id: string; owner?: Profile; is_shared: boolean; ai_message_suggestion?: string; notes?: string; last_interaction_at?: string; transmitted_to?: string; created_at: string; updated_at: string }
+export type Interaction = { id: string; contact_id: string; author_id: string; author?: Profile; type: 'email'|'linkedin'|'call'|'meeting'|'note'|'relance'; content: string; created_at: string }
+export type TipCategory = 'Approche'|'Outil'|'Ciblage'|'Secteur'|'Message'
+export type Tip = { id: string; author_id: string; author?: Profile; category: TipCategory; content: string; upvotes: number; created_at: string; user_has_voted?: boolean }
+export type Campaign = { id: string; name: string; sector?: string; target_count?: number; rdv_count: number; status: 'active'|'terminée'|'en pause'; created_by: string; created_at: string }
